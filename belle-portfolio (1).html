@@ -1,0 +1,1121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Belle — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --cream:#FAF8F4;--warm:#F5F2EC;--sand:#E8E0D4;--taupe:#C9BBA8;
+  --espresso:#4A3F35;--deep:#2C2420;--accent:#B8956A;--al:#D4B896;
+  --am:#E8D8C4;--t1:#2C2420;--t2:#6B5F55;--t3:#9E9088;
+  --bd:rgba(140,123,107,0.14);
+}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--deep);color:var(--cream);overflow-x:hidden;cursor:none}
+
+/* CURSOR */
+.cur,.cur-r{position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);left:-40px;top:-40px}
+.cur{width:8px;height:8px;background:var(--accent);border-radius:50%;transition:width .2s,height .2s,background .2s}
+.cur-r{width:30px;height:30px;border:1px solid var(--accent);border-radius:50%;z-index:9998;opacity:.3;transition:all .22s}
+.cur.expand{width:60px;height:60px;background:transparent;border:1.5px solid var(--accent);border-radius:50%}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  padding:1.4rem 4rem;
+  display:flex;align-items:center;justify-content:space-between;
+  transition:all .5s;
+}
+nav.sc{background:rgba(44,36,32,.96);backdrop-filter:blur(24px);padding:1rem 4rem;border-bottom:1px solid rgba(250,248,244,.05)}
+.n-logo{font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:500;letter-spacing:.06em;color:var(--cream);text-decoration:none}
+.n-logo span{color:var(--accent)}
+.n-right{display:flex;align-items:center;gap:2rem}
+.n-links{display:flex;gap:2rem;list-style:none}
+.n-links a{font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(250,248,244,.45);text-decoration:none;transition:color .3s}
+.n-links a:hover,.n-links a.active{color:var(--al)}
+.n-cta{padding:.5rem 1.3rem;background:var(--accent);color:var(--cream);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;border-radius:2px;transition:background .3s;text-decoration:none}
+.n-cta:hover{background:var(--al);color:var(--deep)}
+
+/* ═══════════════════════════════
+   HERO — full viewport, editorial
+═══════════════════════════════ */
+.hero{
+  min-height:100vh;
+  display:grid;grid-template-columns:1fr 1fr;
+  position:relative;overflow:hidden;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse at 60% 40%,rgba(184,149,106,.07) 0%,transparent 60%),
+    radial-gradient(ellipse at 10% 80%,rgba(74,63,53,.6) 0%,transparent 50%);
+}
+/* Horizontal rule lines */
+.hero-rules{position:absolute;inset:0;pointer-events:none}
+.hero-rules span{position:absolute;left:0;right:0;height:1px;background:rgba(250,248,244,.04)}
+.hero-rules span:nth-child(1){top:25%}
+.hero-rules span:nth-child(2){top:50%}
+.hero-rules span:nth-child(3){top:75%}
+
+.hero-left{
+  display:flex;flex-direction:column;justify-content:center;
+  padding:9rem 3rem 7rem 5rem;
+  position:relative;z-index:2;
+  border-right:1px solid rgba(250,248,244,.06);
+}
+.hero-eyebrow{
+  display:flex;align-items:center;gap:.7rem;
+  margin-bottom:3rem;
+  opacity:0;animation:fu .7s ease .2s forwards;
+}
+.he-line{width:1.8rem;height:1px;background:var(--accent)}
+.he-txt{font-size:.62rem;letter-spacing:.24em;text-transform:uppercase;color:var(--accent)}
+
+.hero-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(7rem,12vw,11rem);
+  font-weight:300;line-height:.85;
+  color:rgba(250,248,244,.04);
+  position:absolute;left:3rem;top:50%;transform:translateY(-55%);
+  pointer-events:none;letter-spacing:-.05em;
+  user-select:none;
+}
+
+.hero-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(3.5rem,5.5vw,5.5rem);
+  font-weight:400;line-height:1;
+  color:var(--cream);
+  margin-bottom:2rem;
+  opacity:0;animation:fu .8s ease .4s forwards;
+}
+.hero-title em{font-style:italic;color:var(--al);display:block}
+
+.hero-desc{
+  font-size:.92rem;line-height:1.85;
+  color:rgba(250,248,244,.45);
+  max-width:360px;font-weight:300;
+  margin-bottom:3rem;
+  opacity:0;animation:fu .8s ease .55s forwards;
+}
+
+.hero-stats{
+  display:flex;gap:2.5rem;
+  padding-top:2.5rem;
+  border-top:1px solid rgba(250,248,244,.07);
+  opacity:0;animation:fu .8s ease .7s forwards;
+}
+.hs-n{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:400;color:var(--al);line-height:1}
+.hs-l{font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(250,248,244,.3);margin-top:.2rem}
+
+/* Hero right — featured image stack */
+.hero-right{
+  position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+  padding:9rem 3rem 7rem 4rem;
+}
+.hero-img-stack{position:relative;width:100%;max-width:420px}
+.hi-main{
+  width:100%;aspect-ratio:4/5;
+  object-fit:cover;border-radius:3px;
+  opacity:0;animation:fi .9s ease .9s forwards;
+  box-shadow:0 40px 80px rgba(0,0,0,.4);
+  position:relative;z-index:2;
+}
+.hi-back{
+  position:absolute;
+  width:88%;aspect-ratio:4/5;
+  object-fit:cover;border-radius:3px;
+  top:3%;right:-8%;z-index:1;
+  opacity:0;animation:fi .9s ease 1.1s forwards;
+  filter:brightness(.55);
+  box-shadow:0 20px 50px rgba(0,0,0,.3);
+}
+.hi-back2{
+  position:absolute;
+  width:78%;aspect-ratio:4/5;
+  object-fit:cover;border-radius:3px;
+  top:6%;right:-16%;z-index:0;
+  opacity:0;animation:fi .9s ease 1.3s forwards;
+  filter:brightness(.3);
+}
+.hi-label{
+  position:absolute;bottom:-1.5rem;left:0;
+  background:var(--accent);color:var(--cream);
+  padding:.6rem 1.2rem;border-radius:2px;
+  font-size:.65rem;letter-spacing:.14em;text-transform:uppercase;
+  opacity:0;animation:fu .7s ease 1.4s forwards;
+  z-index:3;
+}
+
+/* Scroll indicator */
+.scroll-ind{
+  position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:.5rem;
+  opacity:0;animation:fi 1s ease 1.6s forwards;z-index:3;
+}
+.si-line{width:1px;height:44px;background:linear-gradient(to bottom,rgba(212,184,150,.6),transparent);animation:scrl 2s ease infinite}
+.si-txt{font-size:.58rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(250,248,244,.3)}
+
+/* ═══════════════════════════════
+   MARQUEE STRIP
+═══════════════════════════════ */
+.marquee-strip{
+  border-top:1px solid rgba(250,248,244,.06);
+  border-bottom:1px solid rgba(250,248,244,.06);
+  overflow:hidden;padding:.9rem 0;
+  background:rgba(184,149,106,.04);
+}
+.marquee-track{
+  display:flex;gap:0;
+  animation:marquee 22s linear infinite;
+  width:max-content;
+}
+.marquee-track span{
+  font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;
+  color:rgba(250,248,244,.3);
+  padding:0 2.5rem;white-space:nowrap;
+}
+.marquee-track span.dot{color:var(--accent);padding:0;letter-spacing:0;font-size:.5rem}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* ═══════════════════════════════
+   FILTER BAR
+═══════════════════════════════ */
+.filter-section{
+  padding:3rem 5rem 2rem;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:1rem;flex-wrap:wrap;
+}
+.filter-left{
+  display:flex;gap:.5rem;flex-wrap:wrap;
+}
+.fb{
+  padding:.45rem 1.1rem;
+  background:transparent;border:1px solid rgba(250,248,244,.1);
+  border-radius:100px;color:rgba(250,248,244,.4);
+  font-family:'DM Sans',sans-serif;font-size:.68rem;
+  letter-spacing:.1em;text-transform:uppercase;
+  cursor:none;transition:all .3s;
+}
+.fb:hover{border-color:rgba(212,184,150,.4);color:rgba(250,248,244,.7)}
+.fb.active{background:var(--accent);border-color:var(--accent);color:var(--cream)}
+.filter-count{
+  font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;
+  color:rgba(250,248,244,.25);
+}
+
+/* ═══════════════════════════════
+   EDITORIAL GRID — varied layout
+═══════════════════════════════ */
+.editorial-grid{
+  padding:1rem 2.5rem 5rem;
+  display:grid;
+  grid-template-columns:repeat(12,1fr);
+  grid-auto-rows:80px;
+  gap:.7rem;
+}
+
+/* Each item styling */
+.ei{
+  position:relative;overflow:hidden;border-radius:3px;
+  cursor:none;
+  opacity:0;transform:translateY(16px) scale(.98);
+  transition:opacity .7s ease,transform .7s ease;
+}
+.ei.on{opacity:1;transform:translateY(0) scale(1)}
+.ei img{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform .7s cubic-bezier(.25,.46,.45,.94);
+  display:block;
+}
+.ei:hover img{transform:scale(1.07)}
+
+/* Overlay */
+.ei-ov{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(22,18,16,.9) 0%,rgba(22,18,16,.1) 50%,transparent 100%);
+  opacity:0;transition:opacity .4s ease;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:1.1rem 1rem;
+}
+.ei:hover .ei-ov{opacity:1}
+.ei-tag{font-size:.56rem;letter-spacing:.18em;text-transform:uppercase;color:var(--al);margin-bottom:.2rem}
+.ei-name{font-family:'Cormorant Garamond',serif;font-size:1rem;color:var(--cream);line-height:1.2}
+.ei-expand{
+  position:absolute;top:.75rem;right:.75rem;
+  width:28px;height:28px;
+  background:rgba(250,248,244,.1);backdrop-filter:blur(6px);
+  border:1px solid rgba(250,248,244,.15);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:.6rem;color:var(--cream);
+  opacity:0;transform:scale(.8);
+  transition:opacity .3s,transform .3s;
+}
+.ei:hover .ei-expand{opacity:1;transform:scale(1)}
+
+/* ── GRID SIZING CLASSES ── */
+/* Row 1 — hero item + 2 stacked */
+.sz-hero    {grid-column:span 5;grid-row:span 7}   /* tall hero */
+.sz-wide    {grid-column:span 7;grid-row:span 4}   /* landscape wide */
+.sz-sq      {grid-column:span 4;grid-row:span 4}   /* square */
+.sz-tall    {grid-column:span 3;grid-row:span 6}   /* tall portrait */
+.sz-med     {grid-column:span 4;grid-row:span 3}   /* medium */
+.sz-land    {grid-column:span 5;grid-row:span 4}   /* landscape */
+.sz-sm      {grid-column:span 3;grid-row:span 3}   /* small */
+.sz-banner  {grid-column:span 8;grid-row:span 3}   /* wide banner */
+.sz-accent  {grid-column:span 4;grid-row:span 3}   /* accent */
+.sz-full    {grid-column:span 12;grid-row:span 4}  /* full width */
+
+/* ═══════════════════════════════
+   FEATURED QUOTE CARD
+═══════════════════════════════ */
+.quote-card{
+  grid-column:span 4;grid-row:span 4;
+  background:var(--accent);border-radius:3px;
+  display:flex;flex-direction:column;justify-content:center;
+  padding:2rem 1.75rem;
+  position:relative;overflow:hidden;
+}
+.qc-bg{position:absolute;inset:0;background:radial-gradient(circle at 80% 20%,rgba(255,255,255,.08) 0%,transparent 60%)}
+.qc-q{font-family:'Cormorant Garamond',serif;font-size:3rem;color:rgba(250,248,244,.2);line-height:.5;margin-bottom:1rem;font-weight:300}
+.qc-txt{font-family:'Cormorant Garamond',serif;font-size:1.05rem;font-style:italic;color:rgba(250,248,244,.9);line-height:1.55}
+.qc-name{font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(250,248,244,.5);margin-top:1.2rem}
+
+/* ═══════════════════════════════
+   STAT CARD
+═══════════════════════════════ */
+.stat-card{
+  grid-column:span 3;grid-row:span 3;
+  background:rgba(250,248,244,.03);
+  border:1px solid rgba(250,248,244,.07);
+  border-radius:3px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  text-align:center;padding:1.5rem 1rem;
+}
+.sc-n{font-family:'Cormorant Garamond',serif;font-size:2.4rem;font-weight:400;color:var(--al);line-height:1}
+.sc-l{font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(250,248,244,.3);margin-top:.3rem}
+
+/* ═══════════════════════════════
+   CATEGORY LABEL CARD
+═══════════════════════════════ */
+.cat-card{
+  grid-column:span 5;grid-row:span 3;
+  border:1px solid rgba(250,248,244,.06);
+  border-radius:3px;
+  display:flex;align-items:center;justify-content:center;
+  padding:1.5rem;
+  background:linear-gradient(135deg,rgba(184,149,106,.04) 0%,rgba(44,36,32,.2) 100%);
+}
+.cc-inner{text-align:center}
+.cc-label{font-family:'Cormorant Garamond',serif;font-size:1.6rem;font-style:italic;color:rgba(250,248,244,.2)}
+
+/* ═══════════════════════════════
+   LIGHTBOX
+═══════════════════════════════ */
+.lb{
+  position:fixed;inset:0;z-index:1000;
+  background:rgba(14,11,10,.97);backdrop-filter:blur(24px);
+  display:flex;align-items:center;justify-content:center;
+  opacity:0;pointer-events:none;transition:opacity .35s ease;
+}
+.lb.open{opacity:1;pointer-events:all}
+.lb-stage{
+  position:relative;max-width:88vw;max-height:88vh;
+  display:flex;align-items:center;justify-content:center;
+}
+.lb-img{
+  max-width:85vw;max-height:84vh;
+  object-fit:contain;border-radius:3px;
+  box-shadow:0 40px 100px rgba(0,0,0,.6);
+  transition:opacity .25s ease;
+}
+.lb-close{
+  position:fixed;top:1.75rem;right:2rem;
+  width:38px;height:38px;background:rgba(250,248,244,.06);
+  border:1px solid rgba(250,248,244,.1);border-radius:50%;cursor:none;
+  display:flex;align-items:center;justify-content:center;
+  color:rgba(250,248,244,.5);font-size:.85rem;transition:all .3s;
+}
+.lb-close:hover{background:var(--accent);border-color:var(--accent);color:var(--cream)}
+.lb-arr{
+  position:fixed;top:50%;transform:translateY(-50%);
+  width:46px;height:46px;background:rgba(250,248,244,.05);
+  border:1px solid rgba(250,248,244,.08);border-radius:50%;cursor:none;
+  display:flex;align-items:center;justify-content:center;
+  color:rgba(250,248,244,.5);font-size:1.1rem;transition:all .3s;
+}
+.lb-arr:hover{background:var(--accent);border-color:var(--accent);color:var(--cream)}
+.lb-prev{left:1.75rem}.lb-next{right:1.75rem}
+.lb-info{
+  position:fixed;bottom:2rem;left:50%;transform:translateX(-50%);
+  text-align:center;pointer-events:none;
+}
+.lb-tag{font-size:.58rem;letter-spacing:.18em;text-transform:uppercase;color:var(--al);margin-bottom:.25rem}
+.lb-name{font-family:'Cormorant Garamond',serif;font-size:1.15rem;color:var(--cream)}
+.lb-ct{font-size:.62rem;color:rgba(250,248,244,.25);margin-top:.3rem;letter-spacing:.1em}
+/* thumbnail strip */
+.lb-thumbs{
+  position:fixed;bottom:5rem;left:50%;transform:translateX(-50%);
+  display:flex;gap:.4rem;
+  max-width:80vw;overflow-x:auto;
+  scrollbar-width:none;
+}
+.lb-thumbs::-webkit-scrollbar{display:none}
+.lb-thumb{
+  width:44px;height:44px;object-fit:cover;border-radius:2px;
+  opacity:.3;transition:opacity .3s,transform .3s;cursor:none;
+  border:1.5px solid transparent;flex-shrink:0;
+}
+.lb-thumb.active{opacity:1;border-color:var(--accent);transform:scale(1.08)}
+
+/* ═══════════════════════════════
+   BOTTOM CTA
+═══════════════════════════════ */
+.bottom-cta{
+  padding:5rem;
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:4rem;align-items:center;
+  border-top:1px solid rgba(250,248,244,.06);
+  position:relative;overflow:hidden;
+}
+.bc-bg{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse at 30% 50%,rgba(184,149,106,.06) 0%,transparent 60%);
+}
+.bc-left{position:relative;z-index:1}
+.bc-eyebrow{display:flex;align-items:center;gap:.65rem;margin-bottom:1.2rem}
+.bc-eline{width:1.5rem;height:1px;background:var(--accent)}
+.bc-etxt{font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}
+.bc-title{font-family:'Cormorant Garamond',serif;font-size:clamp(2.2rem,3.5vw,3.2rem);font-weight:400;color:var(--cream);line-height:1.15}
+.bc-title em{font-style:italic;color:var(--al)}
+.bc-sub{font-size:.9rem;line-height:1.8;color:rgba(250,248,244,.45);margin-top:1rem;font-weight:300;max-width:380px}
+.bc-right{position:relative;z-index:1;display:flex;flex-direction:column;gap:1rem;align-items:flex-start}
+.bc-detail{display:flex;align-items:center;gap:.8rem;padding:.85rem 1.2rem;border:1px solid rgba(250,248,244,.07);border-radius:2px;width:100%;max-width:340px}
+.bc-d-ico{font-size:1rem;flex-shrink:0}
+.bc-d-lbl{font-size:.65rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(250,248,244,.3);display:block}
+.bc-d-val{font-size:.85rem;color:rgba(250,248,244,.75)}
+.bc-btn{
+  display:inline-flex;align-items:center;gap:.6rem;
+  padding:.9rem 2.2rem;background:var(--accent);color:var(--cream);
+  font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;
+  border-radius:2px;text-decoration:none;
+  transition:background .3s;font-family:'DM Sans',sans-serif;
+  margin-top:.5rem;
+}
+.bc-btn:hover{background:var(--al);color:var(--deep)}
+.bc-btn-out{
+  display:inline-flex;align-items:center;gap:.6rem;
+  padding:.9rem 2.2rem;background:transparent;color:rgba(250,248,244,.6);
+  font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;
+  border-radius:2px;text-decoration:none;
+  border:1px solid rgba(250,248,244,.12);
+  transition:all .3s;font-family:'DM Sans',sans-serif;
+}
+.bc-btn-out:hover{border-color:var(--accent);color:var(--al)}
+
+footer{padding:1.4rem 5rem;background:rgba(14,11,10,.5);display:flex;justify-content:space-between;align-items:center;border-top:1px solid rgba(250,248,244,.04)}
+.f-logo{font-family:'Cormorant Garamond',serif;font-size:1.1rem;font-weight:500;color:var(--cream)}
+.f-logo span{color:var(--accent)}
+.f-copy{font-size:.62rem;color:rgba(250,248,244,.22)}
+
+/* ANIMATIONS */
+@keyframes fu{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fi{from{opacity:0}to{opacity:1}}
+@keyframes scrl{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform:scaleY(1);transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+
+.rv{opacity:0;transform:translateY(22px);transition:opacity .65s ease,transform .65s ease}
+.rv.on{opacity:1;transform:translateY(0)}
+.d1{transition-delay:.08s}.d2{transition-delay:.16s}.d3{transition-delay:.24s}.d4{transition-delay:.32s}.d5{transition-delay:.4s}
+
+.hidden{display:none!important}
+
+/* ═══════════════════════════════
+   ABOUT / SERVICES MODAL
+═══════════════════════════════ */
+.panel{
+  position:fixed;inset:0;z-index:800;
+  display:flex;align-items:stretch;justify-content:flex-end;
+  pointer-events:none;
+}
+.panel.open{pointer-events:all}
+.panel-backdrop{
+  position:absolute;inset:0;
+  background:rgba(14,11,10,0);
+  transition:background .45s ease;
+}
+.panel.open .panel-backdrop{background:rgba(14,11,10,.75);backdrop-filter:blur(8px)}
+.panel-drawer{
+  position:relative;z-index:1;
+  width:min(640px,92vw);
+  background:var(--warm);
+  transform:translateX(100%);
+  transition:transform .5s cubic-bezier(.25,.46,.45,.94);
+  overflow-y:auto;
+  display:flex;flex-direction:column;
+}
+.panel.open .panel-drawer{transform:translateX(0)}
+.panel-head{
+  position:sticky;top:0;z-index:2;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:1.6rem 2.5rem;
+  background:var(--warm);
+  border-bottom:1px solid var(--bd);
+}
+.panel-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.6rem;font-weight:500;color:var(--deep);
+  letter-spacing:.02em;
+}
+.panel-close{
+  width:36px;height:36px;border-radius:50%;
+  background:transparent;border:1px solid var(--bd);
+  display:flex;align-items:center;justify-content:center;
+  cursor:none;font-size:.8rem;color:var(--t2);
+  transition:all .3s;flex-shrink:0;
+}
+.panel-close:hover{background:var(--deep);color:var(--cream);border-color:var(--deep)}
+.panel-body{padding:2.5rem;flex:1;color:var(--t1)}
+
+/* About panel content */
+.panel-eyebrow{display:flex;align-items:center;gap:.6rem;margin-bottom:1rem}
+.pe-ln{width:1.5rem;height:1px;background:var(--accent)}
+.pe-tx{font-size:.62rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);font-weight:500}
+.panel-headline{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(1.6rem,2.8vw,2.2rem);
+  font-weight:400;line-height:1.2;color:var(--deep);
+  margin-bottom:1.2rem;
+}
+.panel-headline em{font-style:italic;color:var(--accent)}
+.panel-lead{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.15rem;font-style:italic;font-weight:400;
+  color:var(--espresso);line-height:1.6;
+  margin-bottom:1.4rem;
+  padding:1.2rem 1.4rem;
+  background:var(--am);border-radius:2px;
+  border-left:2px solid var(--accent);
+}
+.panel-p{font-size:.9rem;line-height:1.85;color:var(--t2);margin-bottom:1rem;font-weight:300}
+.panel-tags{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.5rem}
+.ptag{
+  display:flex;align-items:center;gap:.4rem;
+  padding:.45rem .85rem;background:var(--cream);
+  border:1px solid var(--bd);border-radius:2px;
+  font-size:.73rem;color:var(--t2);
+}
+.ptag-dot{width:4px;height:4px;background:var(--accent);border-radius:50%;flex-shrink:0}
+
+/* Services panel */
+.svc-panel-grid{display:flex;flex-direction:column;gap:0}
+.svc-panel-card{
+  padding:1.6rem 0;
+  border-bottom:1px solid var(--bd);
+}
+.svc-panel-card:last-child{border-bottom:none}
+.spc-head{display:flex;align-items:center;gap:.9rem;margin-bottom:.8rem}
+.spc-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.4rem;font-weight:300;color:var(--accent);line-height:1;
+  flex-shrink:0;
+}
+.spc-ico{font-size:1.1rem;flex-shrink:0}
+.spc-title{font-family:'Cormorant Garamond',serif;font-size:1.2rem;font-weight:500;color:var(--deep)}
+.spc-blurb{font-size:.82rem;line-height:1.7;color:var(--t3);margin-bottom:.9rem;font-weight:300}
+.spc-list{list-style:none;display:flex;flex-direction:column;gap:.35rem}
+.spc-list li{font-size:.78rem;color:var(--t2);display:flex;align-items:center;gap:.5rem}
+.spc-list li::before{content:'';width:10px;height:1px;background:var(--accent);display:inline-block;flex-shrink:0}
+
+/* Skills grid in panel */
+.skills-panel-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1px;background:var(--bd);
+  margin-top:1.5rem;
+}
+.spg-item{
+  background:var(--cream);padding:1.1rem .8rem;
+  display:flex;flex-direction:column;align-items:center;gap:.4rem;
+  text-align:center;
+}
+.spg-ico{font-size:1.2rem}
+.spg-name{font-size:.7rem;color:var(--t2);line-height:1.3}
+
+.panel-cta-row{
+  display:flex;gap:.7rem;flex-wrap:wrap;
+  margin-top:2rem;padding-top:1.5rem;
+  border-top:1px solid var(--bd);
+}
+.panel-btn{
+  padding:.75rem 1.6rem;background:var(--deep);color:var(--cream);
+  font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;
+  border-radius:2px;text-decoration:none;transition:background .3s;
+  font-family:'DM Sans',sans-serif;
+}
+.panel-btn:hover{background:var(--accent)}
+.panel-btn-out{
+  padding:.75rem 1.6rem;background:transparent;color:var(--t2);
+  font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;
+  border-radius:2px;text-decoration:none;
+  border:1px solid var(--bd);transition:all .3s;
+  font-family:'DM Sans',sans-serif;
+}
+.panel-btn-out:hover{border-color:var(--deep);color:var(--deep)}
+</style>
+</head>
+<body>
+
+<div class="cur" id="cur"></div>
+<div class="cur-r" id="curR"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="belle-landing.html" class="n-logo">Belle<span>.</span></a>
+  <div class="n-right">
+    <ul class="n-links">
+      <li><a href="#" class="active">Portfolio</a></li>
+      <li><a href="#" onclick="openPanel('about');return false">About</a></li>
+      <li><a href="#" onclick="openPanel('services');return false">Services</a></li>
+    </ul>
+    <a href="#" onclick="openPanel('contact');return false" class="n-cta">Work With Me</a>
+  </div>
+</nav>
+
+<!-- ════ HERO ════ -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-rules"><span></span><span></span><span></span></div>
+  <div class="hero-num">16</div>
+
+  <div class="hero-left">
+    <div class="hero-eyebrow">
+      <div class="he-line"></div>
+      <span class="he-txt">Creative Work · Belle</span>
+    </div>
+    <h1 class="hero-title">
+      The work<br>
+      <em>does the talking.</em>
+    </h1>
+    <p class="hero-desc">16 pieces. Every one built with intention — from branded graphics to marketing assets, for ecommerce brands and startups that take their presence seriously.</p>
+    <div class="hero-stats">
+      <div><div class="hs-n">16</div><div class="hs-l">Pieces</div></div>
+      <div><div class="hs-n">5</div><div class="hs-l">Categories</div></div>
+      <div><div class="hs-n">50+</div><div class="hs-l">Brands</div></div>
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <div class="hero-img-stack">
+      <img class="hi-back2" src="https://drive.google.com/thumbnail?id=1KSCL2y4fvtrPHBot__lI0VgCdFCWHWtq&sz=w600" alt="">
+      <img class="hi-back"  src="https://drive.google.com/thumbnail?id=1OPIqxIzURvl_zvsZcf4rmO0a1IovMT7J&sz=w600" alt="">
+      <img class="hi-main"  src="https://drive.google.com/thumbnail?id=1u5o6gDjS5c5XZa7z0W6Sy3qs6HabShDr&sz=w800" alt="Featured work">
+      <div class="hi-label">Featured Work</div>
+    </div>
+  </div>
+
+  <div class="scroll-ind">
+    <span class="si-txt">View all</span>
+    <div class="si-line"></div>
+  </div>
+</div>
+
+<!-- MARQUEE -->
+<div class="marquee-strip">
+  <div class="marquee-track" id="mtrack">
+    <span>Social Media Graphics</span><span class="dot">✦</span>
+    <span>Brand Identity</span><span class="dot">✦</span>
+    <span>Canva Design</span><span class="dot">✦</span>
+    <span>Marketing Visuals</span><span class="dot">✦</span>
+    <span>Ecommerce Assets</span><span class="dot">✦</span>
+    <span>Content Creation</span><span class="dot">✦</span>
+    <span>Klaviyo Design</span><span class="dot">✦</span>
+    <span>Branded Templates</span><span class="dot">✦</span>
+    <span>Social Media Graphics</span><span class="dot">✦</span>
+    <span>Brand Identity</span><span class="dot">✦</span>
+    <span>Canva Design</span><span class="dot">✦</span>
+    <span>Marketing Visuals</span><span class="dot">✦</span>
+    <span>Ecommerce Assets</span><span class="dot">✦</span>
+    <span>Content Creation</span><span class="dot">✦</span>
+    <span>Klaviyo Design</span><span class="dot">✦</span>
+    <span>Branded Templates</span><span class="dot">✦</span>
+  </div>
+</div>
+
+<!-- FILTER -->
+<div class="filter-section">
+  <div class="filter-left">
+    <button class="fb active" data-filter="all">All <span style="opacity:.4;margin-left:.3rem">16</span></button>
+    <button class="fb" data-filter="social">Social Media</button>
+    <button class="fb" data-filter="branding">Branding</button>
+    <button class="fb" data-filter="marketing">Marketing</button>
+    <button class="fb" data-filter="design">Graphic Design</button>
+    <button class="fb" data-filter="ecommerce">Ecommerce</button>
+  </div>
+  <div class="filter-count" id="fcount">Showing 16 pieces</div>
+</div>
+
+<!-- ════ EDITORIAL GRID ════ -->
+<div class="editorial-grid" id="grid">
+
+  <!-- ROW BLOCK 1 -->
+  <div class="ei sz-hero" data-cat="social" data-name="Social Media Graphic" data-i="0">
+    <img src="https://drive.google.com/thumbnail?id=1u5o6gDjS5c5XZa7z0W6Sy3qs6HabShDr&sz=w900" alt="Social Media Graphic" loading="lazy">
+    <div class="ei-ov"><div class="ei-tag">Social Media</div><div class="ei-name">Social Media Graphic</div></div>
+    <div class="ei-expand">⤢</div>
+  </div>
+
+  <div class="ei sz-wide" data-cat="branding" data-name="Brand Design" data-i="1">
+    <img src="https://drive.google.com/thumbnail?id=1OPIqxIzURvl_zvsZcf4rmO0a1IovMT7J&sz=w900" alt="Brand Design" loading="lazy">
+    <div class="ei-ov"><div class="ei-tag">Branding</div><div class="ei-name">Brand Design</div></div>
+    <div class="ei-expand">⤢</div>
+  </div>
+
+  <div class="ei sz-sq" data-cat="marketing" data-name="Marketing Visual" data-i="2">
+    <img src="https://drive.google.com/thumbnail?id=1k-IMwaJDFyUhrU5-6RXAUxq_tViMyANc&sz=w900" alt="Marketing Visual" loading="lazy">
+    <div class="ei-ov"><div class="ei-tag">Marketing</div><div class="ei-name">Marketing Visual</div></div>
+    <div class="ei-expand">⤢</div>
+  </div>
+
+  <div class="ei sz-sq" data-cat="design" data-name="Graphic Design" data-i="3">
+    <img src="https://drive.google.com/thumbnail?id=1FyrsGYIbR1wTiVBPRsbeEhxKQiy-0vJM&sz=w900" alt="Graphic Design" loading="lazy">
+    <div class="ei-ov"><div class="ei-tag">Graphic Design</div><div class="ei-name">Graphic Design</div></div>
+    <div class="ei-expand">⤢</div>
+  </div>
+
+  <!-- Quote card inserted in grid flow -->
+  <div class="quote-card rv">
+    <div class="qc-bg"></div>
+    <div class="qc-q">"</div>
+    <p class="qc-txt">Belle doesn't just complete tasks — she anticipates what we need before we even know we need it.</p>
+    <div class="qc-name">— Sofia Lim, Marketing Director</div>
+  </div>
+
+  <!-- ROW BLOCK 2 -->
+  <div class="ei sz-tall" data-cat="social" data-name="Social Content" data-i="4">
+    <img src="https://drive.google.com/thumbnail?id=1pupgQr8qBrhUeTY9TNffqB8dzGXU9iNA&sz=w900" alt="Social Content" loading="lazy">
+    <div class="ei-ov"><div class="ei-tag">Social Media</div><div class="ei-name">Social Content</div></div>
+    <div class="ei-expand">⤢</div>
+  </div>
+
+  <div class="ei sz-land" data-cat="branding" data-name="Brand Asset" data-i="5">
+    <img src="https://drive.google.com/thumbnail?id=1KSCL2y4fvtrPHBot__lI0VgCdFCWHWtq&sz=w900" alt="Brand Asset" loading="lazy">
+    <div class="ei-ov"><div class="ei-tag">Branding</div><div class="ei-name">Brand Asset</div></div>
+    <div class="ei-expand">⤢</div>
+  </div>
+
+  <div class="ei sz-sq" data-cat="marketing" data-name="Marketing Asset" data-i="6">
+    <img src="https://drive.google.com/thumbnail?id=1skWwL6mcnfRYCQ2HJ42CqCtbrOuQ2t_o&sz=w900" alt="Marketing Asset" loading="lazy">
+    <div class="ei-ov"><div class="ei-tag">Marketing</div><div class="ei-name">Marketing Asset</div></div>
+    <div class="ei-expand">⤢</div>
+  </div>
+
+  <!-- Stat cards -->
+  <div class="stat-card rv d1"><div class="sc-n">50+</div><div class="sc-l">Brands Supported</div></div>
+  <div class="stat-card rv d2"><div class="sc-n">3+</div><div class="sc-l">Years Experience</div></div>
+  <div class="stat-card rv d3"><div class="sc-n">100%</div><div class="sc-l">Client Focused</div></div>
+  <div class="stat-card rv d4"><div class="sc-n">10</div><div class="sc-l">Specialties</div></div>
+
+  <div class="ei sz-wide" data-cat="ecommerce" data-name="Ecommerce Graphic" data-i="7">
+    <img src="https://drive.google.com/thumbnail?id=1365UH6nOK9EQpIUiXJw-W-Ut7tQZbHrO&sz=w900" alt="Ecommerce Graphic" loading="lazy">
+    <div class="ei-ov"><div class="ei-tag">Ecommerce</div><div class="ei-name">Ecommerce Graphic</div></div>
+    <div class="ei-expand">⤢</div>
+  </div>
+
+  <!-- ROW BLOCK 3 — full width then smaller -->
+  <div class="ei sz-full" data-cat="design" data-name="Creative Design" data-i="8">
+    <img src="https://drive.google.com/thumbnail?id=1RfO6XGnMG3BOyTkxNSKmuygaHdfVJmBQ&sz=w1200" alt="Creative Design" loading="lazy" style="object-position:center 30%">
+    <div class="ei-ov"><div class="ei-tag">Graphic Design</div><div class="ei-name">Creative Design — Full Width</div></div>
+    <div class="ei-expand">⤢</div>
+  </div>
+
+  <div class="ei sz-hero" data-cat="social" data-name="Social Graphic" data-i="9">
+    <img src="https://drive.google.com/thumbnail?id=1CU2W0jVJi9D3PxbUJDX1-LHj4iZPAmsq&sz=w900" alt="Social Graphic" loading="lazy">
+    <div class="ei-ov"><div class="ei-tag">Social Media</div><div class="ei-name">Social Graphic</div></div>
+    <div class="ei-expand">⤢</div>
+  </div>
+
+  <div class="ei sz-wide" data-cat="branding" data-name="Brand Creative" data-i="10">
+    <img src="https://drive.google.com/thumbnail?id=1JlOrICRieRWAH8vIeMWbFK3JY4mAcTAC&sz=w900" alt="Brand Creative" loading="lazy">
+    <div class="ei-ov"><div class="ei-tag">Branding</div><div class="ei-name">Brand Creative</div></div>
+    <div class="ei-expand">⤢</div>
+  </div>
+
+  <div class="ei sz-sq" data-cat="marketing" data-name="Campaign Visual" data-i="11">
+    <img src="https://drive.google.com/thumbnail?id=1J9iKp0_ppg3-rJNnHXsc0sSBa9x-2C_8&sz=w900" alt="Campaign Visual" loading="lazy">
+    <div class="ei-ov"><div class="ei-tag">Marketing</div><div class="ei-name">Campaign Visual</div></div>
+    <div class="ei-expand">⤢</div>
+  </div>
+
+  <!-- Category label card -->
+  <div class="cat-card rv">
+    <div class="cc-inner">
+      <div class="cc-label">Canva · Shopify · Klaviyo<br>Social · Brand · Ecommerce</div>
+    </div>
+  </div>
+
+  <div class="ei sz-sq" data-cat="design" data-name="Canva Design" data-i="12">
+    <img src="https://drive.google.com/thumbnail?id=1if7AlACO-H421DBTpa9fHlRzkzOm9iG4&sz=w900" alt="Canva Design" loading="lazy">
+    <div class="ei-ov"><div class="ei-tag">Graphic Design</div><div class="ei-name">Canva Design</div></div>
+    <div class="ei-expand">⤢</div>
+  </div>
+
+  <div class="ei sz-land" data-cat="ecommerce" data-name="Ecommerce Asset" data-i="13">
+    <img src="https://drive.google.com/thumbnail?id=1vuueRxF9EGpsIs6TZy_0aNQXKa7lI-m8&sz=w900" alt="Ecommerce Asset" loading="lazy">
+    <div class="ei-ov"><div class="ei-tag">Ecommerce</div><div class="ei-name">Ecommerce Asset</div></div>
+    <div class="ei-expand">⤢</div>
+  </div>
+
+  <div class="ei sz-tall" data-cat="social" data-name="Content Graphic" data-i="14">
+    <img src="https://drive.google.com/thumbnail?id=1Ul-Cq2hQgEiRHL0ob9jxwDsr3SGf_XLp&sz=w900" alt="Content Graphic" loading="lazy">
+    <div class="ei-ov"><div class="ei-tag">Social Media</div><div class="ei-name">Content Graphic</div></div>
+    <div class="ei-expand">⤢</div>
+  </div>
+
+  <div class="ei sz-wide" data-cat="branding" data-name="Brand Graphic" data-i="15">
+    <img src="https://drive.google.com/thumbnail?id=1W1YuHrst2f-fHiUOc-WaodvUk0fTy5oK&sz=w900" alt="Brand Graphic" loading="lazy">
+    <div class="ei-ov"><div class="ei-tag">Branding</div><div class="ei-name">Brand Graphic</div></div>
+    <div class="ei-expand">⤢</div>
+  </div>
+
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lb" id="lb">
+  <button class="lb-close" id="lbClose">✕</button>
+  <button class="lb-arr lb-prev" id="lbPrev">‹</button>
+  <div class="lb-stage">
+    <img src="" alt="" id="lbImg" class="lb-img">
+  </div>
+  <button class="lb-arr lb-next" id="lbNext">›</button>
+  <div class="lb-thumbs" id="lbThumbs"></div>
+  <div class="lb-info">
+    <div class="lb-tag" id="lbTag"></div>
+    <div class="lb-name" id="lbName"></div>
+    <div class="lb-ct" id="lbCt"></div>
+  </div>
+</div>
+
+<!-- BOTTOM CTA -->
+<div class="bottom-cta rv">
+  <div class="bc-bg"></div>
+  <div class="bc-left">
+    <div class="bc-eyebrow"><div class="bc-eline"></div><span class="bc-etxt">Ready to work?</span></div>
+    <h2 class="bc-title">Let's build something<br><em>remarkable together.</em></h2>
+    <p class="bc-sub">Every piece you see was built for a real brand with real goals. Yours could be next.</p>
+  </div>
+  <div class="bc-right">
+    <div class="bc-detail">
+      <span class="bc-d-ico">✉</span>
+      <div><span class="bc-d-lbl">Email</span><span class="bc-d-val">belle.directworks@gmail.com</span></div>
+    </div>
+    <div class="bc-detail">
+      <span class="bc-d-ico">📱</span>
+      <div><span class="bc-d-lbl">Phone / WhatsApp</span><span class="bc-d-val">0967 129 7805</span></div>
+    </div>
+    <div style="display:flex;gap:.7rem;flex-wrap:wrap">
+      <a href="mailto:belle.directworks@gmail.com?subject=I saw your portfolio — let's talk" class="bc-btn">Send an Email →</a>
+      <a href="belle-landing.html" class="bc-btn-out">View Full Site</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="f-logo">Belle<span>.</span></div>
+  <div class="f-copy">© 2025 Belle · Creative Operations & Executive Support</div>
+</footer>
+
+<!-- ════ ABOUT PANEL ════ -->
+<div class="panel" id="panel-about">
+  <div class="panel-backdrop" onclick="closePanel()"></div>
+  <div class="panel-drawer">
+    <div class="panel-head">
+      <div class="panel-title">About Belle</div>
+      <button class="panel-close" onclick="closePanel()">✕</button>
+    </div>
+    <div class="panel-body">
+      <div class="panel-eyebrow"><div class="pe-ln"></div><span class="pe-tx">Who I Am</span></div>
+      <h2 class="panel-headline">The operational force <em>behind</em> great brands</h2>
+      <p class="panel-lead">"I bring the rare combination of executive-level precision and creative polish that most businesses have to hire two people for. You found your one."</p>
+      <p class="panel-p">Belle is a Creative Operations & Executive Support Specialist who works with ecommerce founders and growth-stage businesses. She bridges the gap between strategic vision and daily execution — keeping operations tight, brands visible, and processes efficient even in fast-moving environments.</p>
+      <p class="panel-p">Whether it's managing a founder's inbox, building Klaviyo automation sequences, designing Canva assets, or deploying AI workflows that save 10+ hours a week — Belle brings both the strategic thinking and hands-on execution to get it done right. Fast.</p>
+      <p class="panel-p">She doesn't clock in and wait for instructions. She spots what's missing, builds the system, and keeps the brand moving — so you can focus on growth instead of operations.</p>
+      <div class="panel-tags">
+        <div class="ptag"><span class="ptag-dot"></span>Executive & Admin Support</div>
+        <div class="ptag"><span class="ptag-dot"></span>Email Flows & Automation</div>
+        <div class="ptag"><span class="ptag-dot"></span>AI Workflow Buildouts</div>
+        <div class="ptag"><span class="ptag-dot"></span>Shopify & Ecommerce Ops</div>
+        <div class="ptag"><span class="ptag-dot"></span>Canva & Brand Design</div>
+        <div class="ptag"><span class="ptag-dot"></span>Content & Social Support</div>
+        <div class="ptag"><span class="ptag-dot"></span>Systems Thinking</div>
+        <div class="ptag"><span class="ptag-dot"></span>Fast Adaptation</div>
+      </div>
+      <div class="panel-cta-row">
+        <a href="mailto:belle.directworks@gmail.com?subject=Let's Work Together" class="panel-btn">Email Belle →</a>
+        <a href="#" onclick="closePanel();openPanel('services');return false" class="panel-btn-out">View Services</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ SERVICES PANEL ════ -->
+<div class="panel" id="panel-services">
+  <div class="panel-backdrop" onclick="closePanel()"></div>
+  <div class="panel-drawer">
+    <div class="panel-head">
+      <div class="panel-title">Services</div>
+      <button class="panel-close" onclick="closePanel()">✕</button>
+    </div>
+    <div class="panel-body">
+      <div class="panel-eyebrow"><div class="pe-ln"></div><span class="pe-tx">What I Do</span></div>
+      <h2 class="panel-headline">Three pillars, <em>one specialist</em></h2>
+      <p class="panel-p" style="margin-bottom:1.8rem">Executive support, marketing execution, and AI-powered automation — delivered by one dedicated professional who understands how modern businesses actually work.</p>
+
+      <div class="svc-panel-grid">
+        <div class="svc-panel-card">
+          <div class="spc-head">
+            <div class="spc-num">01</div>
+            <div class="spc-ico">🗂</div>
+            <div class="spc-title">Executive Assistance</div>
+          </div>
+          <p class="spc-blurb">Your operational backbone. I handle the behind-the-scenes work so you can focus on what actually moves the needle.</p>
+          <ul class="spc-list">
+            <li>Inbox & calendar management</li>
+            <li>Project & task coordination</li>
+            <li>Administrative systems setup</li>
+            <li>Meeting prep & follow-ups</li>
+            <li>Communication support</li>
+            <li>SOP creation & documentation</li>
+          </ul>
+        </div>
+        <div class="svc-panel-card">
+          <div class="spc-head">
+            <div class="spc-num">02</div>
+            <div class="spc-ico">📣</div>
+            <div class="spc-title">Marketing Coordination</div>
+          </div>
+          <p class="spc-blurb">From Klaviyo flows to social content — I run the marketing ops that keep your brand visible and converting.</p>
+          <ul class="spc-list">
+            <li>Klaviyo campaigns & flow buildouts</li>
+            <li>Shopify store support</li>
+            <li>Content coordination & scheduling</li>
+            <li>Social media support</li>
+            <li>Canva design & branded assets</li>
+            <li>Brand consistency support</li>
+          </ul>
+        </div>
+        <div class="svc-panel-card">
+          <div class="spc-head">
+            <div class="spc-num">03</div>
+            <div class="spc-ico">⚡</div>
+            <div class="spc-title">AI Automation</div>
+          </div>
+          <p class="spc-blurb">Smarter workflows, less manual work. I build AI-powered systems that save your team hours every single week.</p>
+          <ul class="spc-list">
+            <li>AI workflow design & buildout</li>
+            <li>Process automation setup</li>
+            <li>Prompt engineering & templates</li>
+            <li>Tool integration & optimization</li>
+            <li>Content generation systems</li>
+            <li>Repetitive task elimination</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="panel-eyebrow" style="margin-top:2rem"><div class="pe-ln"></div><span class="pe-tx">Full Skill Set</span></div>
+      <div class="skills-panel-grid">
+        <div class="spg-item"><div class="spg-ico">🗂</div><div class="spg-name">Executive Assistance</div></div>
+        <div class="spg-item"><div class="spg-ico">📣</div><div class="spg-name">Marketing Coordination</div></div>
+        <div class="spg-item"><div class="spg-ico">⚡</div><div class="spg-name">AI Automation</div></div>
+        <div class="spg-item"><div class="spg-ico">🎨</div><div class="spg-name">Canva Design</div></div>
+        <div class="spg-item"><div class="spg-ico">🛍</div><div class="spg-name">Shopify Support</div></div>
+        <div class="spg-item"><div class="spg-ico">💌</div><div class="spg-name">Klaviyo & Email Flows</div></div>
+        <div class="spg-item"><div class="spg-ico">✍️</div><div class="spg-name">Content Creation</div></div>
+        <div class="spg-item"><div class="spg-ico">🏷</div><div class="spg-name">Brand Support</div></div>
+        <div class="spg-item"><div class="spg-ico">📋</div><div class="spg-name">Admin Systems</div></div>
+        <div class="spg-item"><div class="spg-ico">⚙️</div><div class="spg-name">Creative Operations</div></div>
+        <div class="spg-item"><div class="spg-ico">📁</div><div class="spg-name">Google Workspace</div></div>
+        <div class="spg-item"><div class="spg-ico">🤖</div><div class="spg-name">ChatGPT & AI Tools</div></div>
+      </div>
+
+      <div class="panel-cta-row">
+        <a href="mailto:belle.directworks@gmail.com?subject=Services Inquiry" class="panel-btn">Get Started →</a>
+        <a href="#" onclick="closePanel();openPanel('about');return false" class="panel-btn-out">About Belle</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ════ CONTACT PANEL ════ -->
+<div class="panel" id="panel-contact">
+  <div class="panel-backdrop" onclick="closePanel()"></div>
+  <div class="panel-drawer">
+    <div class="panel-head">
+      <div class="panel-title">Work With Me</div>
+      <button class="panel-close" onclick="closePanel()">✕</button>
+    </div>
+    <div class="panel-body">
+      <div class="panel-eyebrow"><div class="pe-ln"></div><span class="pe-tx">Get In Touch</span></div>
+      <h2 class="panel-headline">Let's build smarter systems<br>and <em>stronger brands.</em></h2>
+      <p class="panel-p" style="margin-bottom:2rem">Fill in the form below and I'll reply within 24 hours to set up a time to connect.</p>
+
+      <form onsubmit="handlePanelForm(event)" style="display:flex;flex-direction:column;gap:.8rem">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:.8rem">
+          <input style="padding:.85rem 1rem;background:var(--cream);border:1px solid var(--bd);border-radius:2px;color:var(--t1);font-family:'DM Sans',sans-serif;font-size:.85rem;outline:none;transition:border-color .3s" type="text" name="name" placeholder="Your Name" required onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='var(--bd)'">
+          <input style="padding:.85rem 1rem;background:var(--cream);border:1px solid var(--bd);border-radius:2px;color:var(--t1);font-family:'DM Sans',sans-serif;font-size:.85rem;outline:none;transition:border-color .3s" type="email" name="email" placeholder="Your Email" required onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='var(--bd)'">
+        </div>
+        <input style="padding:.85rem 1rem;background:var(--cream);border:1px solid var(--bd);border-radius:2px;color:var(--t1);font-family:'DM Sans',sans-serif;font-size:.85rem;outline:none;transition:border-color .3s" type="text" name="business" placeholder="Business / Brand Name" onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='var(--bd)'">
+        <select name="service" style="padding:.85rem 1rem;background:var(--cream);border:1px solid var(--bd);border-radius:2px;color:var(--t2);font-family:'DM Sans',sans-serif;font-size:.85rem;outline:none;appearance:none;cursor:none">
+          <option value="" disabled selected>What do you need help with?</option>
+          <option>Executive Assistance</option>
+          <option>Marketing Coordination</option>
+          <option>AI Automation</option>
+          <option>All three — let's talk</option>
+          <option>Not sure yet</option>
+        </select>
+        <textarea name="message" rows="4" placeholder="Tell me about your business and biggest challenge right now..." style="padding:.85rem 1rem;background:var(--cream);border:1px solid var(--bd);border-radius:2px;color:var(--t1);font-family:'DM Sans',sans-serif;font-size:.85rem;outline:none;resize:vertical;transition:border-color .3s" onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='var(--bd)'"></textarea>
+        <button type="submit" id="panelSubmitBtn" style="padding:.85rem 2rem;background:var(--deep);color:var(--cream);font-family:'DM Sans',sans-serif;font-size:.7rem;letter-spacing:.13em;text-transform:uppercase;border:none;border-radius:2px;cursor:none;transition:background .3s;align-self:flex-start">Send Message →</button>
+      </form>
+
+      <div style="display:flex;flex-direction:column;gap:.6rem;margin-top:1.8rem;padding-top:1.5rem;border-top:1px solid var(--bd)">
+        <a href="mailto:belle.directworks@gmail.com" style="display:flex;align-items:center;gap:.7rem;color:var(--t2);text-decoration:none;font-size:.85rem;transition:color .3s" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--t2)'"><span>✉</span> belle.directworks@gmail.com</a>
+        <a href="tel:+639671297805" style="display:flex;align-items:center;gap:.7rem;color:var(--t2);text-decoration:none;font-size:.85rem;transition:color .3s" onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--t2)'"><span>📱</span> 0967 129 7805</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* Cursor */
+const cur=document.getElementById('cur'),curR=document.getElementById('curR');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;cur.style.left=mx+'px';cur.style.top=my+'px'});
+(function t(){rx+=(mx-rx)*.11;ry+=(my-ry)*.11;curR.style.left=rx+'px';curR.style.top=ry+'px';requestAnimationFrame(t)})();
+document.querySelectorAll('a,button').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.width='16px';cur.style.height='16px';curR.style.width='46px';curR.style.height='46px'});
+  el.addEventListener('mouseleave',()=>{cur.style.width='8px';cur.style.height='8px';curR.style.width='30px';curR.style.height='30px'});
+});
+document.querySelectorAll('.ei').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cur.style.width='50px';cur.style.height='50px';cur.style.background='transparent';cur.style.border='1.5px solid var(--accent)';curR.style.opacity='0'});
+  el.addEventListener('mouseleave',()=>{cur.style.width='8px';cur.style.height='8px';cur.style.background='var(--accent)';cur.style.border='none';curR.style.opacity='.3'});
+});
+
+/* Nav */
+window.addEventListener('scroll',()=>document.getElementById('nav').classList.toggle('sc',scrollY>60));
+
+/* Reveal */
+const obs=new IntersectionObserver(e=>e.forEach(x=>{if(x.isIntersecting)x.target.classList.add('on')}),{threshold:.07});
+document.querySelectorAll('.ei,.rv').forEach(el=>obs.observe(el));
+
+/* ── PANEL SYSTEM ── */
+let activePanel=null;
+function openPanel(name){
+  closePanel();
+  const p=document.getElementById('panel-'+name);
+  if(!p)return;
+  p.classList.add('open');
+  document.body.style.overflow='hidden';
+  activePanel=p;
+}
+function closePanel(){
+  if(activePanel){activePanel.classList.remove('open');document.body.style.overflow='';activePanel=null}
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
+    if(activePanel){closePanel();return}
+    if(lb.classList.contains('open')){closeLb();return}
+  }
+  if(!lb.classList.contains('open'))return;
+  if(e.key==='ArrowLeft')navLb(-1);
+  if(e.key==='ArrowRight')navLb(1);
+});
+
+/* Panel contact form */
+function handlePanelForm(e){
+  e.preventDefault();
+  const f=e.target;
+  const name=f.name.value;
+  const email=f.email.value;
+  const business=f.business.value||'Not provided';
+  const service=f.service.value||'Not specified';
+  const message=f.message.value||'';
+  const subject=encodeURIComponent('New Inquiry from '+name+' — '+service);
+  const body=encodeURIComponent('Hi Belle,\n\nName: '+name+'\nEmail: '+email+'\nBusiness: '+business+'\nService Needed: '+service+'\n\nMessage:\n'+message+'\n\n— Sent via portfolio');
+  window.location.href='mailto:belle.directworks@gmail.com?subject='+subject+'&body='+body;
+  const btn=document.getElementById('panelSubmitBtn');
+  btn.textContent='Opening email client ✓';
+  btn.style.background='#A8B5A2';
+  setTimeout(()=>{btn.textContent='Send Message →';btn.style.background='var(--deep)';},3500);
+}
+
+/* All image items */
+const imgs=[...document.querySelectorAll('.ei')];
+
+/* Filter */
+const allFbs=document.querySelectorAll('.fb');
+allFbs.forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    allFbs.forEach(b=>b.classList.remove('active'));
+    btn.classList.add('active');
+    const f=btn.dataset.filter;
+    let count=0;
+    imgs.forEach(item=>{
+      const show=f==='all'||item.dataset.cat===f;
+      item.classList.toggle('hidden',!show);
+      if(show)count++;
+    });
+    document.getElementById('fcount').textContent='Showing '+count+' piece'+(count!==1?'s':'');
+  });
+});
+
+/* Lightbox */
+const lb=document.getElementById('lb');
+const lbImg=document.getElementById('lbImg');
+const lbThumbs=document.getElementById('lbThumbs');
+let ci=0;
+function visItems(){return imgs.filter(i=>!i.classList.contains('hidden'))}
+function buildThumbs(){
+  lbThumbs.innerHTML='';
+  visItems().forEach((item,idx)=>{
+    const t=document.createElement('img');
+    t.src=item.querySelector('img').src.replace('w900','w120');
+    t.className='lb-thumb'+(idx===ci?' active':'');
+    t.addEventListener('click',()=>openLb(idx));
+    lbThumbs.appendChild(t);
+  });
+}
+function openLb(idx){
+  const vis=visItems();
+  ci=idx;
+  const item=vis[idx];
+  const src=item.querySelector('img').src.replace('w900','w1400');
+  lbImg.style.opacity='0';
+  lbImg.src=src;
+  lbImg.onload=()=>{lbImg.style.opacity='1'};
+  document.getElementById('lbTag').textContent=item.dataset.cat.replace(/-/g,' ');
+  document.getElementById('lbName').textContent=item.dataset.name;
+  document.getElementById('lbCt').textContent=(idx+1)+' of '+vis.length;
+  lb.classList.add('open');
+  document.body.style.overflow='hidden';
+  buildThumbs();
+  setTimeout(()=>{const active=lbThumbs.querySelector('.active');if(active)active.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'})},50);
+}
+function closeLb(){lb.classList.remove('open');document.body.style.overflow=''}
+function navLb(d){const v=visItems();ci=(ci+d+v.length)%v.length;openLb(ci)}
+imgs.forEach(item=>{
+  item.addEventListener('click',()=>{
+    const vis=visItems();const vi=vis.indexOf(item);
+    if(vi>-1)openLb(vi);
+  });
+});
+document.getElementById('lbClose').addEventListener('click',closeLb);
+document.getElementById('lbPrev').addEventListener('click',()=>navLb(-1));
+document.getElementById('lbNext').addEventListener('click',()=>navLb(1));
+lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});
+</script>
+</body>
+</html>
